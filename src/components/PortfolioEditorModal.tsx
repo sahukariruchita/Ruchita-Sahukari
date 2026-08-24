@@ -1480,6 +1480,24 @@ export const PortfolioEditorModal: React.FC<PortfolioEditorModalProps> = ({
 
               <div>
                 <label className="block text-zinc-300 font-bold uppercase tracking-wider mb-1">
+                  GitHub Profile / Repository Link (Optional)
+                </label>
+                <input
+                  type="url"
+                  placeholder="https://github.com/..."
+                  value={profileForm.contact.github || ''}
+                  onChange={(e) => setProfileForm({
+                    ...profileForm,
+                    contact: { ...profileForm.contact, github: e.target.value }
+                  })}
+                  className="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:border-[#d9823e] focus:outline-none font-mono"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-zinc-300 font-bold uppercase tracking-wider mb-1">
                   Primary Email (Gmail)
                 </label>
                 <input
@@ -1488,6 +1506,21 @@ export const PortfolioEditorModal: React.FC<PortfolioEditorModalProps> = ({
                   onChange={(e) => setProfileForm({
                     ...profileForm,
                     contact: { ...profileForm.contact, email1: e.target.value }
+                  })}
+                  className="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:border-[#d9823e] focus:outline-none font-mono"
+                />
+              </div>
+
+              <div>
+                <label className="block text-zinc-300 font-bold uppercase tracking-wider mb-1">
+                  Alternate Email (Optional)
+                </label>
+                <input
+                  type="email"
+                  value={profileForm.contact.email2}
+                  onChange={(e) => setProfileForm({
+                    ...profileForm,
+                    contact: { ...profileForm.contact, email2: e.target.value }
                   })}
                   className="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:border-[#d9823e] focus:outline-none font-mono"
                 />

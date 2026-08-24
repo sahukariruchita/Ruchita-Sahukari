@@ -9,7 +9,8 @@ import {
   ExternalLink,
   TreePine,
   Sparkles,
-  Lock
+  Lock,
+  Github
 } from 'lucide-react';
 import { UserProfile, PortfolioMode } from '../types';
 
@@ -117,6 +118,17 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 <Youtube className="w-4 h-4" />
               </a>
+              {profile.contact.github && (
+                <a
+                  href={profile.contact.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-lg bg-zinc-900 hover:bg-purple-600 text-zinc-400 hover:text-white transition-colors"
+                  title="GitHub Repository"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
 

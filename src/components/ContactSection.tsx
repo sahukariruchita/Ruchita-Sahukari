@@ -15,7 +15,8 @@ import {
   Share2, 
   Download, 
   Sparkles,
-  TreePine
+  TreePine,
+  Github
 } from 'lucide-react';
 import { UserProfile } from '../types';
 
@@ -186,6 +187,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
             </div>
             <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-red-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
           </a>
+
+          {/* GitHub (if provided) */}
+          {profile.contact.github && (
+            <a
+              id="contact-social-github"
+              href={profile.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group p-6 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-white/10 hover:border-purple-500/50 transition-all flex items-center justify-between shadow-lg hover:-translate-y-1"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-[#24292e] border border-white/10 flex items-center justify-center text-white shadow-md">
+                  <Github className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-zinc-400 font-bold">GitHub Repository</div>
+                  <div className="text-sm font-bold text-white group-hover:text-purple-400 transition-colors">Source Code & Apps</div>
+                  <div className="text-[11px] text-zinc-500">Open Source & Projects</div>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-purple-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            </a>
+          )}
 
           {/* Primary Email */}
           <div className="group p-6 rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-[#d9823e]/50 transition-all flex items-center justify-between shadow-lg">

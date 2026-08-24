@@ -117,62 +117,57 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right CTA Actions */}
         <div id="nav-cta-actions" className="hidden md:flex items-center gap-2.5">
-          
           {mode === 'editor' ? (
             <>
-              {/* Change Profile Photo Button */}
-              {onOpenChangePhoto && (
-                <button
-                  id="nav-btn-change-photo"
-                  onClick={onOpenChangePhoto}
-                  title="Change Profile Picture"
-                  className="p-2 rounded-lg text-zinc-300 hover:text-white bg-zinc-900 border border-white/10 hover:border-[#d9823e]/50 transition-all flex items-center gap-1.5 text-xs"
-                >
-                  <Camera className="w-4 h-4 text-[#d9823e]" />
-                  <span className="hidden xl:inline">Change Photo</span>
-                </button>
-              )}
-
               {/* Share Portfolio Button */}
               <button
                 id="nav-btn-share"
                 onClick={handleShareClick}
                 title="Share Portfolio Links"
-                className="p-2 rounded-lg text-zinc-300 hover:text-white bg-zinc-900 border border-white/10 hover:border-[#d9823e]/50 transition-all flex items-center gap-1.5 text-xs"
+                className="p-2 rounded-lg text-zinc-300 hover:text-white bg-zinc-900 border border-white/10 hover:border-[#d9823e]/50 transition-all flex items-center gap-1.5 text-xs cursor-pointer"
               >
                 <Share2 className="w-4 h-4 text-[#d9823e]" />
                 <span className="hidden xl:inline">Share</span>
               </button>
 
-              {/* Edit / Manage Portfolio Button */}
+              {/* Change Photo Trigger */}
+              {onOpenChangePhoto && (
+                <button
+                  id="nav-btn-change-photo"
+                  onClick={onOpenChangePhoto}
+                  title="Change Profile & Field Photos"
+                  className="p-2 rounded-lg text-zinc-300 hover:text-white bg-zinc-900 border border-white/10 hover:border-[#d9823e]/50 transition-all flex items-center gap-1.5 text-xs cursor-pointer"
+                >
+                  <Camera className="w-4 h-4 text-[#d9823e]" />
+                  <span className="hidden xl:inline">Photos</span>
+                </button>
+              )}
+
+              {/* Edit / Manage Content Button */}
               <button
                 id="nav-btn-edit-portfolio"
                 onClick={onOpenEditor}
-                className="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/15 hover:border-[#d9823e]/60 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm"
+                className="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/15 hover:border-[#d9823e]/60 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer"
+                title="Manage and add articles, bylines, and portfolio content"
               >
                 <Edit3 className="w-3.5 h-3.5 text-[#d9823e]" />
                 <span>Manage & Add Work</span>
-                <span className="ml-1 px-1.5 py-0.5 rounded-full bg-[#d9823e]/20 text-[#d9823e] text-[10px]">
+                <span className="ml-1 px-1.5 py-0.5 rounded-full bg-[#d9823e]/20 text-[#d9823e] text-[10px] font-bold">
                   {worksCount}
                 </span>
               </button>
             </>
           ) : (
             <>
-              {/* Employer Mode: Verified badge + Share + Contact */}
-              <span className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Verified Candidate Dossier</span>
-              </span>
-
+              {/* Public Mode: Share + Candidate Badge */}
               <button
-                id="nav-btn-share-employer"
+                id="nav-btn-share-public"
                 onClick={handleShareClick}
                 title="Share Portfolio Links"
-                className="p-2 rounded-lg text-zinc-300 hover:text-white bg-zinc-900 border border-white/10 hover:border-[#d9823e]/50 transition-all flex items-center gap-1.5 text-xs"
+                className="p-2 rounded-lg text-zinc-300 hover:text-white bg-zinc-900 border border-white/10 hover:border-[#d9823e]/50 transition-all flex items-center gap-1.5 text-xs cursor-pointer"
               >
                 <Share2 className="w-4 h-4 text-[#d9823e]" />
-                <span className="hidden xl:inline">Share Dossier</span>
+                <span className="hidden xl:inline">Share</span>
               </button>
             </>
           )}
@@ -193,23 +188,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Menu Toggle */}
         <div className="flex md:hidden items-center gap-2">
-          {mode === 'editor' && onOpenChangePhoto && (
-            <button
-              id="mobile-change-photo-btn"
-              onClick={onOpenChangePhoto}
-              className="p-2 rounded-lg bg-zinc-800 text-[#d9823e] border border-white/10"
-              title="Change Photo"
-            >
-              <Camera className="w-4 h-4" />
-            </button>
-          )}
-
           {mode === 'editor' && (
             <button
               id="mobile-manage-btn"
               onClick={onOpenEditor}
               className="p-2 rounded-lg bg-zinc-800 text-[#d9823e] border border-white/10"
-              title="Edit Works"
+              title="Manage & Add Work"
             >
               <Edit3 className="w-4 h-4" />
             </button>

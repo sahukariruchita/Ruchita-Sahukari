@@ -66,6 +66,7 @@ export interface UserProfile {
     substack: string;
     linktree: string;
     youtube: string;
+    github?: string;
     resumeUrl: string;
   };
   pillars: {

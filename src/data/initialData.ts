@@ -21,6 +21,7 @@ export const INITIAL_USER_PROFILE: UserProfile = {
     substack: "https://substack.com/@ruchitasahukari",
     linktree: "https://linktr.ee/sahukariruchita",
     youtube: "https://www.youtube.com/@Sanchar-m2e",
+    github: "https://github.com",
     resumeUrl: "https://drive.google.com/file/d/1ZO_62j92Chttim1KqlghCRAHWWNvTiM0/view?usp=sharing"
   },
   pillars: [

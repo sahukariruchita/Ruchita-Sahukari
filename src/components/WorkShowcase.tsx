@@ -149,16 +149,20 @@ export const WorkShowcase: React.FC<WorkShowcaseProps> = ({
             </p>
           </div>
 
-          {/* Quick Action / Mode Badge */}
+          {/* Quick Action / Manage Content Button */}
           <div className="flex items-center gap-3">
-            {mode === 'editor' ? (
+            {onOpenAddModal ? (
               <button
                 id="work-add-new-btn"
                 onClick={onOpenAddModal}
-                className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-[#d9823e] border border-[#d9823e]/40 hover:border-[#d9823e] transition-all text-xs font-bold flex items-center gap-2 shadow-sm"
+                className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-[#d9823e] text-[#d9823e] hover:text-black border border-[#d9823e]/50 hover:border-[#d9823e] transition-all text-xs font-bold flex items-center gap-2 shadow-sm cursor-pointer"
+                title="Add new article, Substack story, or manage portfolio"
               >
                 <PlusCircle className="w-4 h-4" />
-                <span>Add New Article / Reel</span>
+                <span>Manage & Add Work</span>
+                <span className="ml-1 px-1.5 py-0.5 rounded-full bg-[#d9823e]/20 text-[#d9823e] text-[10px]">
+                  {works.length}
+                </span>
               </button>
             ) : (
               <div className="px-3.5 py-2 rounded-xl bg-zinc-900/90 border border-white/10 text-xs text-zinc-300 flex items-center gap-2">
